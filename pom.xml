@@ -22,8 +22,8 @@
     </properties>
 
     <modules>
-        <module>jdk-17</module>
         <module>bom-17</module>
+        <module>jdk-17</module>
     </modules>
 
 </project>

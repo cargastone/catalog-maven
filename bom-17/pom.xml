@@ -8,115 +8,387 @@
 
     <groupId>com.prima.platform</groupId>
     <artifactId>prima-dependencies-bom-17</artifactId>
-    <version>1.0.0</version>
+    <version>${revision}</version>
     <packaging>pom</packaging>
 
-    <name>Prima Dependencies BOM Java 17</name>
+    <name>Backend Dependency Platform BOM 17</name>
+    <description>
+        Centralized dependency management for Pacifico backend microservices
+    </description>
 
     <properties>
-        <java.version>17</java.version>
-
-        <spring-boot.version>4.0.8</spring-boot.version>
-        <spring-cloud.version>2025.1.3</spring-cloud.version>
-        <spring-cloud-azure.version>7.3.0</spring-cloud-azure.version>
-
-        <jackson.version>2.22.3</jackson.version>
-        <netty.version>4.1.137.Final</netty.version>
-
-        <kuntur.version>1.0.1</kuntur.version>
-        <mapstruct.version>1.6.3</mapstruct.version>
-        <logback.version>1.5.35</logback.version>
-        <springdoc.version>3.0.0</springdoc.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
+
+    <!-- ============================================ -->
+    <!-- IMPORTACION DE BOMS EXTERNOS                  -->
+    <!-- ============================================ -->
 
     <dependencyManagement>
         <dependencies>
-            <!-- Springdoc OpenAPI -->
-            <dependency>
-                <groupId>org.springdoc</groupId>
-                <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-                <version>${springdoc.version}</version>
-            </dependency>
 
-            <!-- Spring Boot BOM -->
+            <!-- Spring ecosystem -->
             <dependency>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-dependencies</artifactId>
-                <version>${spring-boot.version}</version>
+                <version>4.0.8</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
 
-            <!-- Spring Cloud BOM -->
             <dependency>
                 <groupId>org.springframework.cloud</groupId>
                 <artifactId>spring-cloud-dependencies</artifactId>
-                <version>${spring-cloud.version}</version>
+                <version>2025.1.3</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
 
-            <!-- Spring Cloud Azure BOM -->
+            <!-- Azure -->
             <dependency>
                 <groupId>com.azure.spring</groupId>
                 <artifactId>spring-cloud-azure-dependencies</artifactId>
-                <version>${spring-cloud-azure.version}</version>
+                <version>7.3.0</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
 
-            <!-- Jackson BOM -->
+            <!-- Jackson -->
+            <dependency>
+                <groupId>tools.jackson</groupId>
+                <artifactId>jackson-bom</artifactId>
+                <version>3.1.7</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
             <dependency>
                 <groupId>com.fasterxml.jackson</groupId>
                 <artifactId>jackson-bom</artifactId>
-                <version>${jackson.version}</version>
+                <version>2.22.3</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
 
-            <!-- Netty BOM -->
+            <!-- Netty -->
             <dependency>
                 <groupId>io.netty</groupId>
                 <artifactId>netty-bom</artifactId>
-                <version>${netty.version}</version>
+                <version>4.2.18.Final</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
 
-            <!-- Kuntur -->
+            <!-- JWT -->
             <dependency>
-                <groupId>pe.com.prima</groupId>
-                <artifactId>kuntur-core-extended-apolo</artifactId>
-                <version>${kuntur.version}</version>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-bom</artifactId>
+                <version>0.13.0</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- Artemis -->
+            <dependency>
+                <groupId>org.apache.activemq</groupId>
+                <artifactId>artemis-bom</artifactId>
+                <version>2.50.0</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- JUnit -->
+            <dependency>
+                <groupId>org.junit</groupId>
+                <artifactId>junit-bom</artifactId>
+                <version>6.0.3</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- Bouncy Castle -->
+            <dependency>
+                <groupId>org.bouncycastle</groupId>
+                <artifactId>bc-jdk18on-bom</artifactId>
+                <version>1.86</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- Log4j -->
+            <dependency>
+                <groupId>org.apache.logging.log4j</groupId>
+                <artifactId>log4j-bom</artifactId>
+                <version>2.25.5</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- ============================================ -->
+            <!-- LIBRERIAS PROPIAS KUNTUR                     -->
+            <!-- ============================================ -->
+
+            <dependency>
+                <groupId>com.pacifico.kuntur</groupId>
+                <artifactId>core</artifactId>
+                <version>0.17.8</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.pacifico.kuntur</groupId>
+                <artifactId>message-service</artifactId>
+                <version>0.17.7</version>
+            </dependency>
+
+            <dependency>
+                <groupId>pe.com.pacifico.kuntur</groupId>
+                <artifactId>kuntur-feature-flags</artifactId>
+                <version>0.0.17-SNAPSHOT</version>
+            </dependency>
+
+            <dependency>
+                <groupId>pe.com.pacifico.kuntur</groupId>
+                <artifactId>kuntur-cqs</artifactId>
+                <version>0.0.3-SNAPSHOT</version>
+            </dependency>
+
+            <dependency>
+                <groupId>pe.com.pacifico</groupId>
+                <artifactId>java-lib-kuntur-command</artifactId>
+                <version>0.17.3-SNAPSHOT</version>
+            </dependency>
+
+            <!-- Feature flags -->
+            <dependency>
+                <groupId>io.getunleash</groupId>
+                <artifactId>unleash-client-java</artifactId>
+                <version>8.2.0</version>
+            </dependency>
+
+            <!-- Database -->
+            <dependency>
+                <groupId>io.r2dbc</groupId>
+                <artifactId>r2dbc-mssql</artifactId>
+                <version>1.0.5.RELEASE</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.microsoft.sqlserver</groupId>
+                <artifactId>mssql-jdbc</artifactId>
+                <version>12.10.2.jre11</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-text</artifactId>
+                <version>1.14.0</version>
+            </dependency>
+
+            <!-- Security -->
+            <dependency>
+                <groupId>com.nimbusds</groupId>
+                <artifactId>nimbus-jose-jwt</artifactId>
+                <version>10.5</version>
+            </dependency>
+
+            <!-- API documentation -->
+            <dependency>
+                <groupId>org.springdoc</groupId>
+                <artifactId>springdoc-openapi-starter-webflux-ui</artifactId>
+                <version>3.0.3</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.openapitools</groupId>
+                <artifactId>jackson-databind-nullable</artifactId>
+                <version>0.2.12</version>
+            </dependency>
+
+            <!-- Messaging -->
+            <dependency>
+                <groupId>org.apache.qpid</groupId>
+                <artifactId>proton-j</artifactId>
+                <version>0.35.0</version>
+            </dependency>
+
+            <!-- Utilities -->
+            <dependency>
+                <groupId>com.google.guava</groupId>
+                <artifactId>guava</artifactId>
+                <version>33.7.2-jre</version>
+            </dependency>
+
+            <dependency>
+                <groupId>commons-io</groupId>
+                <artifactId>commons-io</artifactId>
+                <version>2.18.0</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.codehaus.plexus</groupId>
+                <artifactId>plexus-utils</artifactId>
+                <version>3.6.1</version>
+            </dependency>
+
+            <!-- Logging -->
+            <dependency>
+                <groupId>ch.qos.logback</groupId>
+                <artifactId>logback-core</artifactId>
+                <version>1.5.35</version>
+            </dependency>
+
+            <dependency>
+                <groupId>ch.qos.logback</groupId>
+                <artifactId>logback-classic</artifactId>
+                <version>1.5.35</version>
+            </dependency>
+
+            <dependency>
+                <groupId>ch.qos.logback.access</groupId>
+                <artifactId>common</artifactId>
+                <version>2.0.3</version>
+            </dependency>
+
+            <dependency>
+                <groupId>net.logstash.logback</groupId>
+                <artifactId>logstash-logback-encoder</artifactId>
+                <version>8.1</version>
+            </dependency>
+
+            <!-- Testing and quality -->
+            <dependency>
+                <groupId>org.assertj</groupId>
+                <artifactId>assertj-core</artifactId>
+                <version>3.27.7</version>
+            </dependency>
+
+            <dependency>
+                <groupId>commons-beanutils</groupId>
+                <artifactId>commons-beanutils</artifactId>
+                <version>1.11.0</version>
+            </dependency>
+
+            <!-- ============================================ -->
+            <!-- SECURITY OVERRIDES                           -->
+            <!-- ============================================ -->
+
+            <dependency>
+                <groupId>org.apache.tomcat.embed</groupId>
+                <artifactId>tomcat-embed-el</artifactId>
+                <version>10.1.55</version>
+            </dependency>
+
+            <dependency>
+                <groupId>net.minidev</groupId>
+                <artifactId>json-smart</artifactId>
+                <version>2.5.2</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-lang3</artifactId>
+                <version>3.20.0</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-compress</artifactId>
+                <version>1.28.0</version>
+            </dependency>
+
+            <dependency>
+                <groupId>io.projectreactor.netty</groupId>
+                <artifactId>reactor-netty-http</artifactId>
+                <version>1.3.7</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.yaml</groupId>
+                <artifactId>snakeyaml</artifactId>
+                <version>2.5</version>
+            </dependency>
+
+            <!-- HttpComponents CVE mitigations -->
+            <dependency>
+                <groupId>org.apache.httpcomponents.core5</groupId>
+                <artifactId>httpcore5</artifactId>
+                <version>5.4.3</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.apache.httpcomponents.core5</groupId>
+                <artifactId>httpcore5-h2</artifactId>
+                <version>5.4.3</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.apache.httpcomponents.client5</groupId>
+                <artifactId>httpclient5</artifactId>
+                <version>5.6.3</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-collections4</artifactId>
+                <version>4.6.0</version>
+            </dependency>
+
+            <!-- PDF reports -->
+            <dependency>
+                <groupId>org.jsoup</groupId>
+                <artifactId>jsoup</artifactId>
+                <version>1.23.2</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter-test</artifactId>
+                <version>4.0.8</version>
+            </dependency>
+
+            <!-- API Documentation: WebMVC -->
+            <dependency>
+                <groupId>org.springdoc</groupId>
+                <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+                <version>3.0.3</version>
             </dependency>
 
             <!-- MapStruct -->
             <dependency>
                 <groupId>org.mapstruct</groupId>
                 <artifactId>mapstruct</artifactId>
-                <version>${mapstruct.version}</version>
+                <version>1.6.3</version>
             </dependency>
 
             <dependency>
                 <groupId>org.mapstruct</groupId>
                 <artifactId>mapstruct-processor</artifactId>
-                <version>${mapstruct.version}</version>
-            </dependency>
-
-            <!-- Logback -->
-            <dependency>
-                <groupId>ch.qos.logback</groupId>
-                <artifactId>logback-core</artifactId>
-                <version>${logback.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>ch.qos.logback</groupId>
-                <artifactId>logback-classic</artifactId>
-                <version>${logback.version}</version>
+                <version>1.6.3</version>
             </dependency>
 
         </dependencies>
     </dependencyManagement>
+
+    <!-- ============================================ -->
+    <!-- PUBLICACION EN GITHUB PACKAGES               -->
+    <!-- ============================================ -->
+
+    <distributionManagement>
+        <repository>
+            <id>GitHubPackages</id>
+            <name>GitHub Packages</name>
+            <url>https://maven.pkg.github.com/PS-Artifactory/kuntur-lib-local</url>
+        </repository>
+    </distributionManagement>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-deploy-plugin</artifactId>
+                <version>3.1.4</version>
+            </plugin>
+        </plugins>
+    </build>
 
 </project>

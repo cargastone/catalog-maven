@@ -16,7 +16,7 @@
 
     <groupId>com.prima.platform</groupId>
     <artifactId>prima-parent-jdk-17</artifactId>
-    <version>1.0.0</version>
+    <version>${revision}</version>
     <packaging>pom</packaging>
 
     <name>Prima Parent Java 17</name>
@@ -38,6 +38,7 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
+
         </dependencies>
     </dependencyManagement>
 
