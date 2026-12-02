@@ -2,60 +2,227 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
-         https://maven.apache.org/xsd/maven-4.0.0.xsd">
-
+https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-
-    <!-- Parent de Spring Boot -->
+    <!-- ============================================ -->
+    <!-- PARENT CORPORATIVO                           -->
+    <!-- ============================================ -->
     <parent>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.0.8</version>
-        <relativePath/>
+        <groupId>com.prima.platform</groupId>
+        <artifactId>catalog-maven</artifactId>
+        <version>1.0.0</version>
+        <relativePath>../pom.xml</relativePath>
     </parent>
-
-    <groupId>com.prima.platform</groupId>
     <artifactId>prima-parent-jdk-17</artifactId>
-    <version>${revision}</version>
     <packaging>pom</packaging>
-
     <name>Prima Parent Java 17</name>
-
+    <description>
+        Corporate Maven parent for Java 17 microservices
+    </description>
+    <!-- ============================================ -->
+    <!-- PROPERTIES                                   -->
+    <!-- ============================================ -->
     <properties>
+        <!-- Java -->
         <java.version>17</java.version>
         <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- Spring Boot -->
+        <spring-boot.version>4.0.8</spring-boot.version>
+        <!-- Maven Plugins -->
+        <maven-compiler-plugin.version>3.14.1</maven-compiler-plugin.version>
+        <maven-surefire-plugin.version>3.5.4</maven-surefire-plugin.version>
+        <maven-failsafe-plugin.version>3.5.4</maven-failsafe-plugin.version>
+        <maven-clean-plugin.version>3.4.1</maven-clean-plugin.version>
+        <maven-resources-plugin.version>3.3.1</maven-resources-plugin.version>
+        <maven-jar-plugin.version>3.4.2</maven-jar-plugin.version>
+        <maven-install-plugin.version>3.1.4</maven-install-plugin.version>
+        <maven-deploy-plugin.version>3.1.4</maven-deploy-plugin.version>
+        <!-- Quality -->
+        <jacoco.version>0.8.14</jacoco.version>
+        <sonar.version>5.5.0.6356</sonar.version>
+        <checkstyle.plugin.version>3.6.0</checkstyle.plugin.version>
+        <checkstyle.version>10.21.4</checkstyle.version>
+        <!-- Encoding -->
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <!-- Test -->
+        <skipTests>false</skipTests>
     </properties>
-
+    <!-- ============================================ -->
+    <!-- CORPORATE DEPENDENCY MANAGEMENT              -->
+    <!-- ============================================ -->
     <dependencyManagement>
         <dependencies>
-
-            <!-- BOM corporativo Prima -->
             <dependency>
                 <groupId>com.prima.platform</groupId>
-                <artifactId>prima-dependencies-bom-17</artifactId>
-                <version>1.0.0</version>
+                <artifactId>backend-dependency-platform-bom17</artifactId>
+                <version>${project.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
-
         </dependencies>
     </dependencyManagement>
-
+    <!-- ============================================ -->
+    <!-- BUILD CONFIGURATION                          -->
+    <!-- ============================================ -->
     <build>
         <pluginManagement>
             <plugins>
-
+                <!-- ============================================ -->
+                <!-- MAVEN COMPILER                              -->
+                <!-- ============================================ -->
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-compiler-plugin</artifactId>
+                    <version>${maven-compiler-plugin.version}</version>
                     <configuration>
-                        <release>17</release>
+                        <release>${maven.compiler.release}</release>
+                        <encoding>${project.build.sourceEncoding}</encoding>
+                        <parameters>true</parameters>
                     </configuration>
                 </plugin>
-
+                <!-- ============================================ -->
+                <!-- MAVEN SUREFIRE - UNIT TESTS                  -->
+                <!-- ============================================ -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>${maven-surefire-plugin.version}</version>
+                    <configuration>
+                        <skipTests>${skipTests}</skipTests>
+                        <useModulePath>false</useModulePath>
+                        <encoding>${project.build.sourceEncoding}</encoding>
+                    </configuration>
+                </plugin>
+                <!-- ============================================ -->
+                <!-- MAVEN FAILSAFE - INTEGRATION TESTS           -->
+                <!-- ============================================ -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-failsafe-plugin</artifactId>
+                    <version>${maven-failsafe-plugin.version}</version>
+                    <configuration>
+                        <encoding>${project.build.sourceEncoding}</encoding>
+                    </configuration>
+                    <executions>
+                        <execution>
+                            <goals>
+                                <goal>integration-test</goal>
+                                <goal>verify</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+                <!-- ============================================ -->
+                <!-- JACOCO - CODE COVERAGE                      -->
+                <!-- ============================================ -->
+                <plugin>
+                    <groupId>org.jacoco</groupId>
+                    <artifactId>jacoco-maven-plugin</artifactId>
+                    <version>${jacoco.version}</version>
+                    <executions>
+                        <execution>
+                            <id>prepare-agent</id>
+                            <goals>
+                                <goal>prepare-agent</goal>
+                            </goals>
+                        </execution>
+                        <execution>
+                            <id>report</id>
+                            <phase>verify</phase>
+                            <goals>
+                                <goal>report</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+                <!-- ============================================ -->
+                <!-- SONAR - CODE QUALITY                        -->
+                <!-- ============================================ -->
+                <plugin>
+                    <groupId>org.sonarsource.scanner.maven</groupId>
+                    <artifactId>sonar-maven-plugin</artifactId>
+                    <version>${sonar.version}</version>
+                </plugin>
+                <!-- ============================================ -->
+                <!-- CHECKSTYLE - CODING STANDARDS                -->
+                <!-- ============================================ -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-checkstyle-plugin</artifactId>
+                    <version>${checkstyle.plugin.version}</version>
+                    <configuration>
+                        <configLocation>checkstyle.xml</configLocation>
+                        <encoding>${project.build.sourceEncoding}</encoding>
+                        <consoleOutput>true</consoleOutput>
+                        <failsOnError>true</failsOnError>
+                        <includeTestSourceDirectory>true</includeTestSourceDirectory>
+                    </configuration>
+                    <executions>
+                        <execution>
+                            <id>validate-checkstyle</id>
+                            <phase>validate</phase>
+                            <goals>
+                                <goal>check</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                    <dependencies>
+                       <!-- <dependency>
+                            <groupId>com.puppycrawl.tools</groupId>
+                            <artifactId>checkstyle</artifactId>
+                            <version>${checkstyle.version}</version>
+                        </dependency> -->
+                    </dependencies>
+                </plugin>
+                <!-- ============================================ -->
+                <!-- MAVEN CLEAN                                 -->
+                <!-- ============================================ -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-clean-plugin</artifactId>
+                    <version>${maven-clean-plugin.version}</version>
+                </plugin>
+                <!-- ============================================ -->
+                <!-- MAVEN RESOURCES                             -->
+                <!-- ============================================ -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-resources-plugin</artifactId>
+                    <version>${maven-resources-plugin.version}</version>
+                    <configuration>
+                        <encoding>${project.build.sourceEncoding}</encoding>
+                    </configuration>
+                </plugin>
+                <!-- ============================================ -->
+                <!-- MAVEN JAR                                  -->
+                <!-- ============================================ -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-jar-plugin</artifactId>
+                    <version>${maven-jar-plugin.version}</version>
+                </plugin>
+                <!-- ============================================ -->
+                <!-- MAVEN INSTALL                               -->
+                <!-- ============================================ -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-install-plugin</artifactId>
+                    <version>${maven-install-plugin.version}</version>
+                </plugin>
+                <!-- ============================================ -->
+                <!-- MAVEN DEPLOY                                -->
+                <!-- ============================================ -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-deploy-plugin</artifactId>
+                    <version>${maven-deploy-plugin.version}</version>
+                </plugin>
             </plugins>
         </pluginManagement>
     </build>
+    <!-- ============================================ -->
+    <!-- PROFILES                                     -->
+    <!-- ============================================ -->
 
 </project>
