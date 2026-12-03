@@ -56,7 +56,7 @@ https://maven.apache.org/xsd/maven-4.0.0.xsd">
             <dependency>
                 <groupId>com.prima.platform</groupId>
                 <artifactId>backend-dependency-platform-bom17</artifactId>
-                <version>${project.version}</version>
+                <version>1.0.0</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -168,11 +168,11 @@ https://maven.apache.org/xsd/maven-4.0.0.xsd">
                         </execution>
                     </executions>
                     <dependencies>
-                       <!-- <dependency>
-                            <groupId>com.puppycrawl.tools</groupId>
-                            <artifactId>checkstyle</artifactId>
-                            <version>${checkstyle.version}</version>
-                        </dependency> -->
+                        <!-- <dependency>
+                             <groupId>com.puppycrawl.tools</groupId>
+                             <artifactId>checkstyle</artifactId>
+                             <version>${checkstyle.version}</version>
+                         </dependency> -->
                     </dependencies>
                 </plugin>
                 <!-- ============================================ -->
