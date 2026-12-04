@@ -27,6 +27,16 @@ https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <!-- ============================================ -->
     <dependencyManagement>
         <dependencies>
+            <!-- NETTY                                       -->
+            <!-- ============================================ -->
+            <dependency>
+                <groupId>io.netty</groupId>
+                <artifactId>netty-bom</artifactId>
+                <version>4.2.20.Final</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
             <!-- ============================================ -->
             <!-- SPRING ECOSYSTEM                            -->
             <!-- ============================================ -->
@@ -72,15 +82,7 @@ https://maven.apache.org/xsd/maven-4.0.0.xsd">
                 <scope>import</scope>
             </dependency>
             <!-- ============================================ -->
-            <!-- NETTY                                       -->
-            <!-- ============================================ -->
-            <dependency>
-                <groupId>io.netty</groupId>
-                <artifactId>netty-bom</artifactId>
-                <version>4.2.18.Final</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
+
             <!-- ============================================ -->
             <!-- JWT                                         -->
             <!-- ============================================ -->
@@ -88,8 +90,6 @@ https://maven.apache.org/xsd/maven-4.0.0.xsd">
                 <groupId>io.jsonwebtoken</groupId>
                 <artifactId>jjwt-bom</artifactId>
                 <version>0.13.0</version>
-                <type>pom</type>
-                <scope>import</scope>
             </dependency>
             <!-- ============================================ -->
             <!-- ARTEMIS                                     -->
@@ -98,8 +98,6 @@ https://maven.apache.org/xsd/maven-4.0.0.xsd">
                 <groupId>org.apache.activemq</groupId>
                 <artifactId>artemis-bom</artifactId>
                 <version>2.50.0</version>
-                <type>pom</type>
-                <scope>import</scope>
             </dependency>
             <!-- ============================================ -->
             <!-- JUNIT                                       -->
@@ -108,8 +106,6 @@ https://maven.apache.org/xsd/maven-4.0.0.xsd">
                 <groupId>org.junit</groupId>
                 <artifactId>junit-bom</artifactId>
                 <version>6.0.3</version>
-                <type>pom</type>
-                <scope>import</scope>
             </dependency>
             <!-- ============================================ -->
             <!-- BOUNCY CASTLE                               -->
@@ -357,6 +353,18 @@ https://maven.apache.org/xsd/maven-4.0.0.xsd">
                 <groupId>org.mapstruct</groupId>
                 <artifactId>mapstruct-processor</artifactId>
                 <version>1.6.3</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.apache.logging.log4j</groupId>
+                <artifactId>log4j-to-slf4j</artifactId>
+                <version>2.26.1</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.apache.logging.log4j</groupId>
+                <artifactId>log4j-api</artifactId>
+                <version>2.26.1</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
